@@ -150,6 +150,25 @@ pub mod testing {
         }
     }
 
+    /// Cancelar en cualquier instante para la lectura, también si la orden llega entre dos de sus consultas.
+    pub async fn para_en_cualquier_momento(s: Arc<dyn DbSession>, database: &str, schema: &str, table: &str, slow: &str) {
+        for i in 0..40u64 {
+            let req = TableDataRequest {
+                database: database.into(), schema: schema.into(), table: table.into(), filters: Vec::new(), raw_where: Some(slow.into()),
+                order_by: None, limit: 10, offset: 0,
+            };
+            let (s, cancel) = (s.clone(), CancellationToken::new());
+            let token = cancel.clone();
+            let job = tokio::spawn(async move { s.table_data(&req, token).await.err().and_then(|e| e.code) });
+            tokio::time::sleep(Duration::from_micros(i * 150)).await;
+            cancel.cancel();
+            match tokio::time::timeout(Duration::from_secs(4), job).await {
+                Ok(code) => assert_eq!(code.unwrap().as_deref(), Some("CANCELLED"), "vuelta {i}"),
+                Err(_) => panic!("vuelta {i}: sigue corriendo tras cancelarla"),
+            }
+        }
+    }
+
     /// Conexión única: cancelar una página que aún espera no corta la consulta del editor que tiene el turno.
     pub async fn espera_su_turno(s: Arc<dyn DbSession>, schema: &str, table: &str, slow: &str) {
         let editor = {

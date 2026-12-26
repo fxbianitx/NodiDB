@@ -39,7 +39,7 @@ use crate::modules::shared::errors::AppError;
 use crate::modules::shared::ports::{ConnectConfig, DbDriver, DbSession, RowSink, ServerInfo};
 use crate::modules::shared::i18n::t;
 use errors::{pg_error, pool_error};
-use super::liveness::{Pulse, CANCEL_GRACE};
+use super::liveness::{stopped, Pulse, CANCEL_GRACE};
 
 /// Conexiones simultáneas por base (explorador + consultas en paralelo).
 const POOL_SIZE: usize = 4;
@@ -136,8 +136,7 @@ impl PgSession {
             tokio::select! {
                 r = &mut fut => return r,
                 _ = cancel.cancelled() => {
-                    self.cancel(&token).await;
-                    let _ = tokio::time::timeout(CANCEL_GRACE, fut).await;
+                    let _ = stopped(fut, || self.cancel(&token)).await;
                 }
             }
         }
@@ -214,9 +213,8 @@ impl DbSession for PgSession {
                 result = &mut fut => return result,
                 _ = cancel.cancelled() => {
                     // Se para en el servidor y se espera a que la consulta termine con «canceling statement…».
-                    self.cancel(&token).await;
                     // Si la red murió, no llegará nunca: se cierra la conexión y ya está.
-                    tokio::time::timeout(CANCEL_GRACE, fut).await.unwrap_or_else(|_| Err(AppError::cancelled()))
+                    stopped(fut, || self.cancel(&token)).await.unwrap_or_else(|| Err(AppError::cancelled()))
                 }
             }
         };
@@ -236,8 +234,7 @@ impl DbSession for PgSession {
             tokio::select! {
                 result = &mut fut => return result,
                 _ = cancel.cancelled() => {
-                    self.cancel(&token).await;
-                    let _ = tokio::time::timeout(CANCEL_GRACE, fut).await;
+                    let _ = stopped(fut, || self.cancel(&token)).await;
                 }
             }
         }

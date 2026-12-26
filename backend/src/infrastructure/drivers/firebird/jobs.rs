@@ -10,7 +10,7 @@ use tokio_util::sync::CancellationToken;
 
 use super::session::{SharedLink, Slot};
 use super::{errors, join_error, run};
-use crate::infrastructure::drivers::liveness::CANCEL_GRACE;
+use crate::infrastructure::drivers::liveness::stopped;
 use crate::modules::shared::errors::AppError;
 use crate::modules::shared::i18n::t;
 
@@ -81,18 +81,20 @@ pub async fn cancellable<T: Send + 'static>(
         _ = limit => true,
     };
     stop.store(true, Ordering::SeqCst);
-    if let Some(h) = handle.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
-        let _ = h.request();
-    }
-    let stopped = match tokio::time::timeout(CANCEL_GRACE, job).await {
-        Ok(r) => r.map_err(join_error)?,
+    let raise = || async {
+        if let Some(h) = handle.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
+            let _ = h.request();
+        }
+    };
+    let result = match stopped(job, raise).await {
+        Some(r) => r.map_err(join_error)?,
         // La red murió: ni la consulta ni su cancelación llegarán.
-        Err(_) => {
+        None => {
             slot.abandon();
             Err(AppError::new(t!("driver.queryCanceled")).with_code(errors::CANCELLED))
         }
     };
-    match stopped {
+    match result {
         Err(e) if timed_out && e.code.as_deref() == Some(errors::CANCELLED) => {
             Err(AppError::new(t!("driver.theQueryExceededTheTimeLimit", timeout_sec = timeout_sec)).with_code("TIMEOUT"))
         }

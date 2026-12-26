@@ -1,7 +1,12 @@
 //! Turno de un trabajo en una conexión compartida (SQLite, DuckDB). Interrumpir afecta a lo que esté corriendo en ella, así que
 //! solo se hace si es el turno de ese trabajo: si aún espera, se retira sin tocar el del otro.
 
+use std::future::Future;
 use std::sync::Mutex;
+use std::time::Duration;
+
+/// Cada cuánto se repite la interrupción mientras el trabajo siga.
+const AGAIN: Duration = Duration::from_millis(20);
 
 #[derive(Default, PartialEq)]
 enum Phase {
@@ -47,6 +52,19 @@ impl Gate {
                 false
             }
             Phase::Over => false,
+        }
+    }
+
+    /// Espera a que acabe `job`, ya en marcha, interrumpiéndolo hasta que lo haga. Una sola vez no basta: si la interrupción cae
+    /// entre dos sentencias, la siguiente empieza como si nada.
+    pub async fn finish<J: Future + Unpin>(&self, mut job: J, interrupt: impl Fn()) -> J::Output {
+        loop {
+            tokio::select! {
+                r = &mut job => return r,
+                _ = tokio::time::sleep(AGAIN) => {
+                    self.stop(&interrupt);
+                }
+            }
         }
     }
 }

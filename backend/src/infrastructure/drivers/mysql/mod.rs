@@ -38,7 +38,7 @@ use crate::modules::shared::ports::{ConnectConfig, DbDriver, DbSession, RowSink,
 use crate::modules::shared::i18n::{t, tr};
 use config::{Flavor, Tls};
 use errors::{is_tls_unsupported, my_error};
-use super::liveness::CANCEL_GRACE;
+use super::liveness::{stopped, CANCEL_GRACE};
 
 const DEFAULT_QUERY_TIMEOUT_SEC: u64 = 0;
 const DEFAULT_CONNECT_TIMEOUT_SEC: u64 = 10;
@@ -160,8 +160,7 @@ impl MySqlSession {
             tokio::select! {
                 r = &mut fut => return r,
                 _ = cancel.cancelled() => {
-                    self.kill_query(database, id).await;
-                    let _ = tokio::time::timeout(CANCEL_GRACE, fut).await;
+                    let _ = stopped(fut, || self.kill_query(database, id)).await;
                 }
             }
         }
@@ -248,9 +247,8 @@ impl DbSession for MySqlSession {
                 result = &mut fut => return result,
                 _ = cancel.cancelled() => {
                     // Se para en el servidor y se espera a que la sentencia termine con «interrupted».
-                    self.kill_query(&req.database, id).await;
                     // Si la red murió, no llegará nunca: se cierra la conexión y ya está.
-                    tokio::time::timeout(CANCEL_GRACE, fut).await.unwrap_or_else(|_| Err(AppError::cancelled()))
+                    stopped(fut, || self.kill_query(&req.database, id)).await.unwrap_or_else(|| Err(AppError::cancelled()))
                 }
             }
         };
@@ -269,8 +267,7 @@ impl DbSession for MySqlSession {
             tokio::select! {
                 result = &mut fut => return result,
                 _ = cancel.cancelled() => {
-                    self.kill_query(database, id).await;
-                    let _ = tokio::time::timeout(CANCEL_GRACE, fut).await;
+                    let _ = stopped(fut, || self.kill_query(database, id)).await;
                 }
             }
         }

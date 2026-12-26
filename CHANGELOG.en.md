@@ -3,6 +3,11 @@
 English version of `CHANGELOG.md`, for the website (`/en/changelog`). Same versions and the same number of items: the
 website's build fails if one is missing.
 
+## [Unreleased]
+
+- Canceling a query always stops it: if the order arrived right between two steps, it could run to the end, mostly in SQLite and
+  DuckDB. Now it’s repeated until the query stops.
+
 ## [0.2.0] - 2026-12-25
 
 - SQL Server: browse, run `GO` scripts, cancel, read-only, export, and edit rows.

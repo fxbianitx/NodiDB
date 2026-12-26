@@ -69,7 +69,7 @@ impl DuckDbSession {
         if gate.stop(|| self.interrupt.interrupt()) {
             return Err(if timed_out { expired() } else { AppError::cancelled() });
         }
-        match job.await.map_err(join_error)? {
+        match gate.finish(job, || self.interrupt.interrupt()).await.map_err(join_error)? {
             Err(e) if timed_out && e.code.as_deref() == Some(errors::CANCELLED) => {
                 Err(expired())
             }

@@ -9,7 +9,7 @@ use super::MySqlDriver;
 use crate::modules::explorer::dtos::TableKind;
 use crate::modules::export::testing::mysql_family;
 use crate::modules::query::dtos::{OrderBy, RunQueryRequest, TableDataRequest, TableFilter};
-use crate::modules::query::totals::testing::{stops, total};
+use crate::modules::query::totals::testing::{para_en_cualquier_momento, stops, total};
 use crate::modules::shared::db_message::Severity;
 use crate::modules::shared::ports::{ConnectConfig, DbDriver, SslSettings};
 
@@ -532,4 +532,10 @@ async fn el_visor_para_en_el_servidor() {
         stops(s.clone(), "", "tienda", "nodidb_lenta", "sleep(0.011) = 0", running).await;
         exec("drop table nodidb_lenta").await;
     }
+}
+
+#[tokio::test]
+#[ignore]
+async fn cancelar_en_cualquier_momento() {
+    para_en_cualquier_momento(MySqlDriver.open(cfg()).await.unwrap(), "", "tienda", "orders", "sleep(0.05) = 0").await;
 }

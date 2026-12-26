@@ -9,6 +9,11 @@ Lo que añadas aquí va también en `CHANGELOG.en.md`, para la web en inglés: s
 Si no hay sección para esa versión, usa el mensaje de la etiqueta anotada (`git tag -a v0.1.3 -m "…"`, desde la
 segunda línea) y, si tampoco lo hay, la lista de commits desde la versión anterior.
 
+## [Sin publicar]
+
+- Cancelar una consulta la para siempre: si la orden llegaba justo entre dos pasos, podía seguir hasta el final, sobre todo en
+  SQLite y DuckDB. Ahora se repite hasta que se detiene.
+
 ## [0.2.0] - 2026-12-25
 
 - SQL Server: explorar, ejecutar scripts con `GO`, cancelar, solo lectura, exportar y editar filas.

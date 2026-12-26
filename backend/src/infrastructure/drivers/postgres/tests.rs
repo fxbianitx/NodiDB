@@ -9,7 +9,7 @@ use tokio_util::sync::CancellationToken;
 use super::PostgresDriver;
 use crate::modules::export::testing::round_trip;
 use crate::modules::query::dtos::{OrderBy, RunQueryRequest, TableDataRequest, TableFilter};
-use crate::modules::query::totals::testing::{stops, total};
+use crate::modules::query::totals::testing::{para_en_cualquier_momento, stops, total};
 use crate::modules::shared::ports::{ConnectConfig, DbDriver, SslSettings};
 
 pub(super) fn cfg() -> ConnectConfig {
@@ -772,4 +772,10 @@ async fn el_visor_para_en_el_servidor() {
     let s = PostgresDriver.open(cfg()).await.unwrap();
     let running = "select count(*)::int from pg_stat_activity where query like '%pg_sleep(0.011)%' and state = 'active' and pid <> pg_backend_pid()";
     stops(s, "", "public", "orders", "pg_sleep(0.011) is not null", running).await;
+}
+
+#[tokio::test]
+#[ignore]
+async fn cancelar_en_cualquier_momento() {
+    para_en_cualquier_momento(PostgresDriver.open(cfg()).await.unwrap(), "", "public", "orders", "pg_sleep(0.05) is not null").await;
 }

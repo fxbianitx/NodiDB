@@ -4,7 +4,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, desarrollo]
   pull_request:
 
 concurrency:
@@ -35,6 +35,7 @@ jobs:
 
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       # Con datos de depuración, DuckDB ocupa más de 20 GB y llena el disco.
       CARGO_PROFILE_DEV_DEBUG: 0

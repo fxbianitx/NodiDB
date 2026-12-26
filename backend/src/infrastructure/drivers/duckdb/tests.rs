@@ -8,7 +8,7 @@ use tokio_util::sync::CancellationToken;
 use super::DuckDbDriver;
 use crate::modules::explorer::dtos::TableKind;
 use crate::modules::query::dtos::{ColumnMeta, OrderBy, RunQueryRequest, TableDataRequest, TableFilter};
-use crate::modules::query::totals::testing::{espera_su_turno, stops, total};
+use crate::modules::query::totals::testing::{espera_su_turno, para_en_cualquier_momento, stops, total};
 use crate::modules::shared::errors::AppError;
 use crate::modules::shared::ports::{ConnectConfig, DbDriver, DbSession, RowSink};
 
@@ -201,5 +201,13 @@ async fn el_visor_para_en_el_servidor() {
     let slow = "(select count(*) from range(300000) a, range(300000) b where a.range % 7 > b.range % 11) > 0";
     stops(s.clone(), "", "main", "orders", slow, "select 0").await;
     espera_su_turno(s, "main", "orders", "select count(*) from range(60000) a, range(2000) b where a.range % 7 > b.range % 11").await;
+    let _ = std::fs::remove_file(&path);
+}
+
+#[tokio::test]
+async fn cancelar_en_cualquier_momento() {
+    let path = sample_db("momento");
+    let s = DuckDbDriver.open(cfg(&path, true)).await.unwrap();
+    para_en_cualquier_momento(s, "", "main", "orders", "(select count(*) from range(300000) a, range(300000) b where a.range % 7 > b.range % 11) > 0").await;
     let _ = std::fs::remove_file(&path);
 }

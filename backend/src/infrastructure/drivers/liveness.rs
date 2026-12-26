@@ -12,6 +12,25 @@ const CHECK_AFTER: Duration = Duration::from_secs(2);
 pub const CHECK_TIMEOUT: Duration = Duration::from_secs(4);
 /// Tras cancelar, lo que se espera a que la consulta termine en el servidor antes de cerrar la conexión sin más.
 pub const CANCEL_GRACE: Duration = Duration::from_secs(10);
+/// Cada cuánto se repite la orden de parar mientras la consulta siga.
+const STOP_AGAIN: Duration = Duration::from_millis(250);
+
+/// Pide parar `job` con `stop` y espera a que acabe, como mucho `CANCEL_GRACE` (`None`: no llegó a acabar). La orden se repite
+/// porque solo afecta a lo que esté corriendo: si llega entre dos sentencias del mismo trabajo, el servidor la ignora.
+pub async fn stopped<T, S: Future<Output = ()>>(job: impl Future<Output = T>, stop: impl Fn() -> S) -> Option<T> {
+    tokio::pin!(job);
+    tokio::time::timeout(CANCEL_GRACE, async {
+        loop {
+            stop().await;
+            tokio::select! {
+                r = &mut job => return r,
+                _ = tokio::time::sleep(STOP_AGAIN) => {}
+            }
+        }
+    })
+    .await
+    .ok()
+}
 /// Diferencia entre los dos relojes a partir de la cual el equipo estuvo suspendido.
 const SLEPT: Duration = Duration::from_secs(3);
 
