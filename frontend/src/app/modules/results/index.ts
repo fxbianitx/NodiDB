@@ -1,0 +1,11 @@
+// API pública del módulo results: lo único que otros módulos pueden importar.
+export { default as ResultsGrid } from './components/ResultsGrid'
+export type { ResultsGridProps } from './components/ResultsGrid'
+export { default as QueryResultsPanel } from './components/QueryResultsPanel'
+export { default as QueryMessagesPanel } from './components/QueryMessagesPanel'
+export { useSelectionStatsValue } from './state/selectionStatsStore'
+export { useExportResults } from './hooks/useExportResults'
+export { useFileExport } from './hooks/useFileExport'
+export { default as ExportMenu } from './components/ExportMenu'
+export { cellToText, NEW_DEFAULT, NEW_REQUIRED } from './utils/formatCell'
+export type { GridEditing, CellInput, LookupOption, RowState, CellFilterRequest, SelectionStats, SortSpec, ServerSort, GridColumn, ExportFormat, ExportSource, FileExportFormat, TabularData } from './types/results.types'

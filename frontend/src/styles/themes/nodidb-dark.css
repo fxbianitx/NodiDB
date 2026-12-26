@@ -1,0 +1,57 @@
+/*
+ * NodiDB Oscuro: los colores originales del tema oscuro.
+ * Los tokens que no aparecen aquí salen de tokens.css (derivados).
+ */
+[data-theme='nodidb-dark'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #141414;
+  --bg-sidebar: #181818;
+  --bg-panel: #1c1c1c;
+  --bg-hover: #252525;
+  --bg-active: #2c2c2c;
+  --border: #2a2a2a;
+
+  /* Texto */
+  --text: #e6e6e6;
+  --text-muted: #9a9a9a;
+  --text-faint: #858585;
+
+  /* Acento */
+  --accent: #e5383b;
+  --accent-hover: #f25c5f;
+  --accent-soft: rgba(229, 56, 59, 0.14);
+  --accent-fg: #ffffff;
+  --accent-text: #f25c5f;
+
+  /* Estados */
+  --success: #3fb950;
+  --warning: #d29922;
+  --info: #58a6ff;
+  --error: #e5383b;
+  --error-text: #f25c5f;
+  --error-soft: rgba(229, 56, 59, 0.14);
+
+  /* Colores de conexión propios */
+  --conn-orange: #e0873c;
+  --conn-purple: #a371f7;
+
+  /* Rejilla de resultados */
+  --cell-number: #9ccfa4;
+  --cell-date: #c9a2e6;
+  --cell-bool: #6cb0f5;
+  --cell-json: #e2c97e;
+  --cell-secret: #5fd0dc;
+
+  /* Diagrama ER (lienzo, tablas y líneas: los derivados de tokens.css) */
+  --er-parent: #4c9aff;
+  --er-child: #e8a33d;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #f47067;
+  --syn-string: #a5d6a7;
+  --syn-number: #f2cc8f;
+  --syn-comment: #6a737d;
+  --syn-function: #79c0ff;
+}

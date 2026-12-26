@@ -1,0 +1,65 @@
+/* Catppuccin Latte: la variante clara de Catppuccin. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='catppuccin-latte'] {
+  color-scheme: light;
+
+  /* Superficies */
+  --bg: #eff1f5;
+  --bg-sidebar: #e6e9ef;
+  --bg-panel: #e6e9ef;
+  --bg-hover: #dce0e8;
+  --bg-active: #ccd0da;
+  --border: #ccd0da;
+
+  /* Texto */
+  --text: #4c4f69;
+  --text-muted: #4f5269;
+  --text-faint: #5c5f77;
+
+  /* Acento */
+  --accent: #8839ef;
+  --accent-hover: #7832d2;
+  --accent-soft: rgba(136, 57, 239, 0.12);
+  --accent-fg: #ffffff;
+  --accent-text: #7a2fd9;
+
+  /* Estados */
+  --success: #2c781e;
+  --warning: #965500;
+  --info: #1c5ee0;
+  --error: #c40d35;
+  --error-text: #c40d35;
+  --error-soft: rgba(196, 13, 53, 0.1);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #c40d35;
+  --conn-orange: #c44f00;
+  --conn-purple: #8839ef;
+
+  /* Rejilla de resultados */
+  --cell-pk: #965500;
+  --cell-number: #b34700;
+  --cell-date: #a6378f;
+  --cell-bool: #1c5ee0;
+  --cell-json: #7c5700;
+  --cell-secret: #10737a;
+
+  /* Diagrama ER */
+  --er-parent: #1e66f5;
+  --er-child: #e0580a;
+  --er-canvas: #e6e9ef;
+  --er-node-bg: #eff1f5;
+  --er-node-header: #dce0e8;
+  --er-line: #818494;
+  --er-node-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  /* Bordes más oscuros que el fondo (propio del tema): puntos y scroll con un tono visible */
+  --er-dots: #ccd0da;
+  --scrollbar-thumb: #ccd0da;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #8839ef;
+  --syn-string: #327d22;
+  --syn-number: #bc4a08;
+  --syn-comment: #7c7f93;
+  --syn-function: #1d62eb;
+  --syn-operator: #0374a0;
+}

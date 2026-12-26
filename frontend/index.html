@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NodiDB</title>
+    <link rel="icon" href="/favicon.png" />
+  <script>/* Tema antes de pintar (ver app/context/theme/themePreference.ts) */try{var s=localStorage,r=document.documentElement,p=s.getItem("appname-theme")||"system",a=JSON.parse(s.getItem("appname-theme-applied")||"{}"),d,i;if(p==="dark"||p==="light"){d=p==="dark";i="nodidb-"+p}else if(p==="system"){var y=JSON.parse(s.getItem("appname-theme-system")||"{}");d=matchMedia("(prefers-color-scheme: dark)").matches;i=y[d?"dark":"light"]||(d?"nodidb-dark":"nodidb-light")}else{i=p;d=a.kind==="dark"}r.dataset.theme=i;if(d)r.classList.add("dark")}catch(e){}</script></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

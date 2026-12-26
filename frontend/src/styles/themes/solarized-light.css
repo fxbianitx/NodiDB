@@ -1,0 +1,65 @@
+/* Solarized Claro: papel cálido, misma paleta que Solarized Oscuro. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='solarized-light'] {
+  color-scheme: light;
+
+  /* Superficies */
+  --bg: #fdf6e3;
+  --bg-sidebar: #eee8d5;
+  --bg-panel: #f7f0dc;
+  --bg-hover: #eae3cf;
+  --bg-active: #e0d9c3;
+  --border: #e0d9c3;
+
+  /* Texto */
+  --text: #073642;
+  --text-muted: #4d6167;
+  --text-faint: #54686d;
+
+  /* Acento */
+  --accent: #1f75b5;
+  --accent-hover: #1b679f;
+  --accent-soft: rgba(31, 117, 181, 0.12);
+  --accent-fg: #ffffff;
+  --accent-text: #1b6aa6;
+
+  /* Estados */
+  --success: #5b6b00;
+  --warning: #875f00;
+  --info: #1b6aa6;
+  --error: #c0302d;
+  --error-text: #c0302d;
+  --error-soft: rgba(192, 48, 45, 0.1);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #c0302d;
+  --conn-orange: #b8430f;
+  --conn-purple: #5b60b5;
+
+  /* Rejilla de resultados */
+  --cell-pk: #875f00;
+  --cell-number: #ad2b6f;
+  --cell-date: #5155ad;
+  --cell-bool: #1b6aa6;
+  --cell-json: #1b7871;
+  --cell-secret: #a83f12;
+
+  /* Diagrama ER */
+  --er-parent: #1b6aa6;
+  --er-child: #b8430f;
+  --er-canvas: #f5eedb;
+  --er-node-bg: #fdf6e3;
+  --er-node-header: #eee8d5;
+  --er-line: #7c8b8c;
+  --er-node-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  /* Bordes más oscuros que el fondo (propio del tema): puntos y scroll con un tono visible */
+  --er-dots: #e0d9c3;
+  --scrollbar-thumb: #e0d9c3;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #687700;
+  --syn-string: #217e77;
+  --syn-number: #c6337a;
+  --syn-comment: #849191;
+  --syn-function: #2075b0;
+  --syn-operator: #586e75;
+}

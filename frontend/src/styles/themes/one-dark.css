@@ -1,0 +1,64 @@
+/* One Dark: el clásico de Atom / One Dark Pro. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='one-dark'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #282c34;
+  --bg-sidebar: #21252b;
+  --bg-panel: #21252b;
+  --bg-hover: #2c313a;
+  --bg-active: #353b45;
+  --border: #181a1f;
+
+  /* Texto */
+  --text: #abb2bf;
+  --text-muted: #9da5b4;
+  --text-faint: #9298a3;
+
+  /* Acento */
+  --accent: #4a73c4;
+  --accent-hover: #6588cd;
+  --accent-soft: rgba(74, 115, 196, 0.16);
+  --accent-fg: #ffffff;
+  --accent-text: #61afef;
+
+  /* Estados */
+  --success: #98c379;
+  --warning: #e5c07b;
+  --info: #61afef;
+  --error: #b45b62;
+  --error-text: #e1727b;
+  --error-soft: rgba(225, 114, 123, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #e1727b;
+  --conn-orange: #d19a66;
+  --conn-purple: #c678dd;
+
+  /* Rejilla de resultados */
+  --cell-pk: #e5c07b;
+  --cell-number: #d19a66;
+  --cell-date: #c678dd;
+  --cell-bool: #61afef;
+  --cell-json: #98c379;
+  --cell-secret: #56b6c2;
+
+  /* Diagrama ER */
+  --er-parent: #61afef;
+  --er-child: #d19a66;
+  --er-canvas: #282c34;
+  --er-node-bg: #21252b;
+  --er-node-header: #1c1f24;
+  --er-line: #9da5b4;
+  /* Bordes más oscuros que el fondo (propio del tema): puntos y scroll con un tono visible */
+  --er-dots: #353b45;
+  --scrollbar-thumb: #353b45;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #c678dd;
+  --syn-string: #98c379;
+  --syn-number: #d19a66;
+  --syn-comment: #7f848e;
+  --syn-function: #61afef;
+  --syn-operator: #56b6c2;
+}

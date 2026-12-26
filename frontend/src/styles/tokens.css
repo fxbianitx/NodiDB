@@ -1,0 +1,60 @@
+/*
+ * Tokens derivados: valores por defecto calculados a partir de la paleta de cada tema (themes/*.css).
+ * Un tema puede redefinir cualquiera de ellos.
+ *
+ * :where() deja la especificidad en 0, así que siempre gana el tema. Además se recalculan en cada
+ * elemento con data-theme (miniaturas de los Ajustes, diagrama forzado a claro), no solo en <html>.
+ */
+:where(:root, [data-theme]) {
+  /* Rejilla */
+  --cell-text: var(--text);
+  --cell-pk: var(--warning);
+  --row-line: color-mix(in srgb, var(--border) 45%, transparent);
+  /* Opaco: también lo usa la columna fija de números */
+  --row-alt: color-mix(in srgb, var(--bg-hover) 45%, var(--bg));
+
+  /* Colores de conexión (rojo = producción) */
+  --conn-red: var(--error);
+  --conn-yellow: var(--warning);
+  --conn-green: var(--success);
+  --conn-blue: var(--info);
+  --conn-gray: var(--text-faint);
+
+  /* Diagrama ER */
+  --er-focus: var(--accent);
+  --er-canvas: var(--bg);
+  --er-dots: var(--border);
+  --er-node-bg: var(--bg-panel);
+  --er-node-header: var(--bg-sidebar);
+  --er-node-border: var(--border);
+  --er-node-shadow: none;
+  --er-line: var(--text-muted);
+
+  /* Sintaxis SQL y editor (Monaco los lee en utils/monaco/defineThemes.ts) */
+  --syn-operator: var(--text);
+  --syn-identifier: var(--text);
+  --editor-bg: var(--bg);
+  --editor-selection: var(--accent-soft);
+  --editor-cursor: var(--accent);
+  --editor-line-number: var(--text-faint);
+  --editor-line-number-active: var(--text-muted);
+  --editor-widget-bg: var(--bg-panel);
+  /* Sentencia bajo el cursor (la que ejecuta Ctrl+Shift+Enter) */
+  --editor-current-statement: color-mix(in srgb, var(--text) 5%, transparent);
+
+  /* Capas: fondo tras los diálogos, sombras y barra de scroll */
+  --overlay: rgb(0 0 0 / 0.5);
+  --shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-dialog: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-toast: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --scrollbar-thumb: var(--border);
+}
+
+/* Tokens fijos: iguales en todos los temas. */
+:root {
+  /* Texto sobre un color sólido: color de conexión, marca del motor, barra de producción */
+  --on-solid: #ffffff;
+  /* Botón de cerrar ventana en Windows (el rojo del sistema) */
+  --window-close: #c42b1c;
+}

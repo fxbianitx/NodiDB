@@ -1,0 +1,64 @@
+/* Monokai: el clásico de Sublime Text, con verde lima como acento. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='monokai'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #272822;
+  --bg-sidebar: #1e1f1c;
+  --bg-panel: #1e1f1c;
+  --bg-hover: #3e3d32;
+  --bg-active: #49483e;
+  --border: #171814;
+
+  /* Texto */
+  --text: #f8f8f2;
+  --text-muted: #c2c2b0;
+  --text-faint: #a9a99a;
+
+  /* Acento */
+  --accent: #a6e22e;
+  --accent-hover: #b3e64d;
+  --accent-soft: rgba(166, 226, 46, 0.16);
+  --accent-fg: #1e1f1c;
+  --accent-text: #a6e22e;
+
+  /* Estados */
+  --success: #a6e22e;
+  --warning: #e6db74;
+  --info: #66d9ef;
+  --error: #d23d73;
+  --error-text: #fa4989;
+  --error-soft: rgba(250, 73, 137, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #fa4989;
+  --conn-orange: #fd971f;
+  --conn-purple: #ae81ff;
+
+  /* Rejilla de resultados */
+  --cell-pk: #fd971f;
+  --cell-number: #ae81ff;
+  --cell-date: #a6e22e;
+  --cell-bool: #66d9ef;
+  --cell-json: #e6db74;
+  --cell-secret: #a1efe4;
+
+  /* Diagrama ER */
+  --er-parent: #66d9ef;
+  --er-child: #fd971f;
+  --er-canvas: #272822;
+  --er-node-bg: #1e1f1c;
+  --er-node-header: #171814;
+  --er-line: #a6a68f;
+  /* Bordes más oscuros que el fondo (propio del tema): puntos y scroll con un tono visible */
+  --er-dots: #49483e;
+  --scrollbar-thumb: #49483e;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #fa4989;
+  --syn-string: #e6db74;
+  --syn-number: #ae81ff;
+  --syn-comment: #8a866f;
+  --syn-function: #a6e22e;
+  --syn-operator: #fa4989;
+}

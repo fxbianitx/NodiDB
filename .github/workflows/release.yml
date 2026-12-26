@@ -1,0 +1,102 @@
+# Publica una versión: al subir una etiqueta vX.Y.Z compila NodiDB para macOS (Apple Silicon e Intel), Windows y
+# Linux, firma los paquetes de actualización y crea un borrador de release con `latest.json` en el repositorio
+# fxbianitx/nodidb-releases, que es donde buscan las apps ya instaladas. Al publicar el
+# borrador, las apps instaladas ven la versión nueva (endpoint en backend/tauri.conf.json).
+#
+# El texto de la release sale de CHANGELOG.md (sección de la versión), del mensaje de la etiqueta anotada o, si
+# no hay ninguno, de los commits desde la versión anterior (.github/scripts/release-notes.sh).
+#
+# Secretos del repositorio:
+#   RELEASES_TOKEN                      token de GitHub con permiso «Contents: read and write» sobre nodidb-releases
+#   TAURI_SIGNING_PRIVATE_KEY           contenido de ~/.tauri/nodidb.key (clave privada de las actualizaciones)
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  vacío (la clave se generó sin contraseña)
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      body: ${{ steps.notes.outputs.body }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Etiquetas e historial completos: hacen falta la etiqueta anterior y el mensaje de esta.
+          fetch-depth: 0
+      # checkout deja las etiquetas anotadas como ligeras: se vuelve a traer esta con su mensaje.
+      - run: git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+      - id: notes
+        run: |
+          body="$(.github/scripts/release-notes.sh "$GITHUB_REF_NAME")"
+          echo "$body"
+          delimiter="NOTES_$(openssl rand -hex 8)"
+          { echo "body<<$delimiter"; echo "$body"; echo "$delimiter"; } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: notes
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target aarch64-apple-darwin
+          - platform: macos-latest
+            args: --target x86_64-apple-darwin
+          - platform: windows-latest
+            args: ''
+          - platform: ubuntu-22.04
+            args: ''
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias de Tauri y del llavero (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev libdbus-1-dev pkg-config patchelf
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
+          # Compartida con installers.yml: DuckDB tarda mucho en compilar.
+          shared-key: instalador-${{ matrix.platform }}${{ matrix.args }}
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          # El token automático solo vale para este repositorio: para publicar en el otro hace falta uno propio.
+          GITHUB_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: backend
+          # El script «tauri» de frontend/ se ejecuta desde backend/ (ahí se resuelve --config).
+          tauriScript: pnpm --dir ../frontend tauri
+          args: ${{ matrix.args }} --config tauri.release.conf.json
+          owner: fxbianitx
+          repo: nodidb-releases
+          # La etiqueta se crea en nodidb-releases, que no tiene el commit de aquí.
+          releaseCommitish: main
+          tagName: v__VERSION__
+          releaseName: NodiDB v__VERSION__
+          releaseBody: ${{ needs.notes.outputs.body }}
+          releaseDraft: true
+          prerelease: false
+          includeUpdaterJson: true

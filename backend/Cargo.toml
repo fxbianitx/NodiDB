@@ -1,0 +1,74 @@
+[package]
+name = "nodidb"
+version = "0.2.0"
+description = "Cliente de bases de datos de escritorio"
+license = "GPL-3.0-or-later"
+edition = "2021"
+rust-version = "1.89"
+
+[lib]
+# El sufijo `_lib` evita el choque de nombres con el binario en Windows.
+name = "nodidb_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+# Aviso nativo si la base local no se puede abrir (antes de que haya ventanas). El mismo que usa tauri-plugin-dialog.
+rfd = { version = "0.18", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+rusqlite = { version = "0.41", features = ["bundled", "column_decltype"] }
+duckdb = { version = "1.20001", features = ["bundled"] }
+# ClickHouse por su interfaz HTTP (resultados dinámicos en JSON). TLS con native-tls como los demás.
+reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
+# Firebird en Rust puro (sin fbclient instalado): protocolo de red con Srp y WireCrypt.
+rsfbclient = { version = "0.30", default-features = false, features = ["pure_rust"] }
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["sync", "time", "macros", "rt-multi-thread", "net", "io-util", "io-std"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+async-trait = "0.1"
+futures-util = "0.3"
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1", "with-uuid-1", "with-chrono-0_4"] }
+deadpool-postgres = "0.14"
+postgres-native-tls = "0.5"
+native-tls = "0.2"
+base64 = "0.22"
+# MySQL, MariaDB y TiDB (async, tokio). Sin rustls: TLS con native-tls como PostgreSQL.
+mysql_async = { version = "0.37", default-features = false, features = ["minimal", "native-tls-tls", "client_ed25519"] }
+# SQL Server (TDS). TLS con native-tls como los demás; `sql-browser-tokio` resuelve instancias con nombre.
+# `winauth`: Windows (NTLM) solo en Windows (fuera, `sspi-rs` choca con la versión de crypto-bigint de russh).
+tracing = "0.1"
+tiberius = { version = "0.13", default-features = false, features = ["tds80", "winauth", "native-tls", "sql-browser-tokio", "chrono"] }
+# Túnel SSH. Con `ring` en lugar de aws-lc-rs: sin CMake ni compilador de C extra en Windows.
+russh = { version = "0.66", default-features = false, features = ["ring", "cipher-aes-ctr", "cipher-aes-gcm", "cipher-aes-cbc", "kex-dh", "kex-ecdh", "kex-mlkem", "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1"] }
+# Excel (.xlsx). `constant_memory`: escribe fila a fila en disco, sin tener la hoja entera en memoria.
+rust_xlsxwriter = { version = "0.107", features = ["constant_memory"] }
+hyper = { version = "1", features = ["server", "http1", "client"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+tauri-plugin-deep-link = "2"
+url = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+# «Salir» con cambios sin guardar (`app/quit.rs`): lo que Tauri no ofrece de AppKit.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+
+# Una sola instancia: los enlaces nodidb:// en Windows y Linux abren un proceso nuevo que pasa el enlace al que ya está abierto.
+[target.'cfg(any(target_os = "windows", target_os = "linux"))'.dependencies]
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }

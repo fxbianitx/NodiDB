@@ -1,0 +1,77 @@
+export const editor = {
+  advancedBlock: {
+    blocksInsertUpdateDeleteAnd: 'Bloquea INSERT, UPDATE, DELETE y cambios de estructura. Solo se permiten consultas.',
+    connectTimeoutS: 'Tiempo para conectar (s)',
+    queryTimeoutS: 'Tiempo máximo por consulta (s)',
+    theOneInSettings: 'El de Ajustes',
+  },
+  authBlock: {
+    method: 'Método',
+    authenticationMethod: 'Método de autenticación',
+    comingSoon: (label: string) => `${label} · Próximamente`,
+    thisMethodIsntAvailableYet: 'Este método todavía no está disponible. Elige otro para poder conectar.',
+    rememberPasswordsInTheSystem: 'Recordar contraseñas en el llavero del sistema',
+    ifYouTurnThisOff: 'Si lo desactivas, se pedirán cada vez que conectes.',
+  },
+  colorPicker: {
+    color: 'Color',
+  },
+  connectionEditor: {
+    isntAvailableInNodiDBYet: 'todavía no está disponible en NodiDB: esta conexión se guarda, pero aún no se puede abrir.',
+    general: 'General',
+    howThisConnectionAppearsIn: 'Cómo verás esta conexión en la lista.',
+    file: 'Archivo',
+    server: 'Servidor',
+    theDatabaseFileOnYour: 'El archivo de la base de datos en tu equipo.',
+    whereTheDatabaseLives: 'Dónde está la base de datos.',
+    authentication: 'Autenticación',
+    howYouProveWhoYou: 'Cómo demuestras quién eres ante la base de datos.',
+    on: 'Activado',
+    sslTlsEncryption: 'Cifrado SSL/TLS',
+    protectsTheDataTravelingBetween: 'Protege los datos que viajan entre NodiDB y el servidor.',
+    sshTunnel: 'Túnel SSH',
+    reachesTheDatabaseThroughAnother: 'Llega a la base a través de otro servidor (bastión).',
+    advanced: 'Avanzado',
+    readOnlyModeTimeoutsAnd: 'Solo lectura, tiempos de espera y opciones propias del motor.',
+  },
+  editorHeader: {
+    untitled: 'Sin nombre',
+    newConnection: (name: string) => `Nueva conexión de ${name}`,
+    changeEngine: 'Cambiar motor',
+    moreActions: 'Más acciones',
+    openInNewWindow: 'Abrir en ventana nueva',
+  },
+  editorTabs: {
+    connectionSections: 'Secciones de la conexión',
+    hasErrors: 'Con errores',
+  },
+  fieldControl: {
+    browse: 'Examinar',
+  },
+  formFooter: {
+    works: 'Funciona ·',
+    testConnection: 'Probar conexión',
+    saveAndConnect: 'Guardar y conectar',
+    connect: 'Conectar',
+  },
+  generalBlock: {
+    exampleName: (engine: string) => `Mi ${engine}`,
+    environment: 'Entorno',
+    color: 'Color',
+  },
+  passwordField: {
+    hidePassword: 'Ocultar contraseña',
+    showPassword: 'Mostrar contraseña',
+  },
+  productionNotice: {
+    productionConnectionWithoutReadOnly: 'Conexión de producción sin «Solo lectura»: se recomienda activarlo (pestaña Avanzado)',
+  },
+  urlImport: {
+    haveAConnectionUrlPaste: '¿Tienes una URL de conexión? Pégala aquí',
+    connectionUrl: 'URL de conexión',
+    apply: 'Aplicar',
+    urlNotRecognizedItMust: (value: string) => `No se reconoce la URL. Debe empezar por ${value}`,
+    fillsInTheServerPort: 'Rellena servidor, puerto, base, usuario, contraseña y SSL.',
+    or: ' o ',
+  },
+}

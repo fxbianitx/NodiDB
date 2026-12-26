@@ -1,0 +1,108 @@
+# Comprueba que los instaladores arrancan de verdad en Windows y Linux: instala la versión pública, le pone encima la de
+# prueba, abre la app y hace una captura. No publica nada. `ejecucion`: número de una ejecución de «Instaladores de prueba».
+# `gh workflow run smoke.yml -f ejecucion=123456`
+name: Arranque de los instaladores
+
+on:
+  workflow_dispatch:
+    inputs:
+      ejecucion:
+        description: Número de la ejecución de «Instaladores de prueba»
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Descargar la pública y la de prueba
+        run: |
+          gh release download -R fxbianitx/nodidb-releases -p '*_x64-setup.exe' -D publica
+          gh run download ${{ inputs.ejecucion }} -R ${{ github.repository }} -n instaladores-windows-latest -D prueba
+      - name: Instalar, abrir, actualizar y volver a abrir
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          New-Item -ItemType Directory capturas | Out-Null
+          function Abrir($nombre) {
+            $exe = Get-ChildItem "$env:LOCALAPPDATA\NodiDB", "$env:ProgramFiles\NodiDB" -Filter nodidb.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (!$exe) { throw "$nombre no quedó instalada" }
+            Write-Host "$nombre -> $($exe.FullName) $($exe.VersionInfo.ProductVersion)"
+            $p = Start-Process $exe.FullName -PassThru
+            Start-Sleep 25
+            $p.Refresh()
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $img = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($img).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $img.Save("$PWD\capturas\$nombre.png")
+            if ($p.HasExited) {
+              Get-WinEvent -LogName Application -MaxEvents 15 | Where-Object LevelDisplayName -eq Error | Format-List TimeCreated, Message
+              throw "$nombre se cerró sola (código $($p.ExitCode))"
+            }
+            Write-Host "$nombre abierta, ventana: '$($p.MainWindowTitle)', memoria: $([int]($p.WorkingSet64 / 1MB)) MB"
+            if (!$p.MainWindowTitle) { throw "$nombre no tiene ventana" }
+            $p.CloseMainWindow() | Out-Null
+            if (!$p.WaitForExit(10000)) { $p.Kill(); Write-Host "${nombre}: hubo que cerrarla a la fuerza" }
+            $datos = Get-ChildItem "$env:APPDATA\dev.nodidb.app" -Recurse -File -ErrorAction SilentlyContinue
+            $datos | Select-Object Name, Length | Format-Table | Out-String | Write-Host
+            if (!($datos | Where-Object Name -eq 'nodidb.db')) { throw "$nombre no guardó sus datos" }
+          }
+          Start-Process (Get-ChildItem publica/*.exe).FullName -ArgumentList '/S' -Wait
+          Abrir 'publica'
+          Start-Process (Get-ChildItem prueba -Filter *-setup.exe -Recurse).FullName -ArgumentList '/S' -Wait
+          Abrir 'prueba'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-windows
+          path: capturas
+          retention-days: 7
+
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Descargar la pública y la de prueba
+        run: |
+          gh release download -R fxbianitx/nodidb-releases -p '*_amd64.deb' -D publica
+          gh run download ${{ inputs.ejecucion }} -R ${{ github.repository }} -n instaladores-ubuntu-22.04 -D prueba
+          sudo apt-get update
+          sudo apt-get install -y xvfb xdotool imagemagick dbus-x11 libfuse2
+      - name: Instalar, abrir, actualizar y volver a abrir
+        run: |
+          mkdir capturas
+          export DISPLAY=:9
+          Xvfb :9 -screen 0 1280x800x24 & sleep 2
+          eval "$(dbus-launch --sh-syntax)"
+          abrir() {
+            echo "== $1: $2"
+            "$2" > "capturas/$1.log" 2>&1 & pid=$!
+            sleep 25
+            import -window root "capturas/$1.png"
+            kill -0 $pid || { echo "$1 se cerró sola"; cat "capturas/$1.log"; exit 1; }
+            xdotool search --name NodiDB getwindowname | head -3
+            kill $pid; sleep 3
+            find ~/.local/share/dev.nodidb.app -maxdepth 1 -type f -exec ls -la {} +
+            test -f ~/.local/share/dev.nodidb.app/nodidb.db
+          }
+          sudo apt-get install -y ./publica/*.deb
+          abrir publica "$(dpkg -L nodi-db nodidb 2>/dev/null | grep -m1 '^/usr/bin/')"
+          sudo apt-get install -y "$(find "$PWD/prueba" -name '*.deb')"
+          abrir prueba "$(dpkg -L nodi-db nodidb 2>/dev/null | grep -m1 '^/usr/bin/')"
+          app="$(find "$PWD/prueba" -name '*.AppImage')"; chmod +x "$app"
+          abrir appimage "$app"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-linux
+          path: capturas
+          retention-days: 7

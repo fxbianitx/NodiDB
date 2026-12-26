@@ -1,0 +1,65 @@
+/* GitHub Claro: limpio y neutro, como GitHub. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='github-light'] {
+  color-scheme: light;
+
+  /* Superficies */
+  --bg: #ffffff;
+  --bg-sidebar: #f6f8fa;
+  --bg-panel: #f6f8fa;
+  --bg-hover: #eaeef2;
+  --bg-active: #dde3ea;
+  --border: #d0d7de;
+
+  /* Texto */
+  --text: #1f2328;
+  --text-muted: #59636e;
+  --text-faint: #636c76;
+
+  /* Acento */
+  --accent: #0969da;
+  --accent-hover: #085cc0;
+  --accent-soft: rgba(9, 105, 218, 0.12);
+  --accent-fg: #ffffff;
+  --accent-text: #0969da;
+
+  /* Estados */
+  --success: #1a7f37;
+  --warning: #9a6700;
+  --info: #0969da;
+  --error: #cf222e;
+  --error-text: #cf222e;
+  --error-soft: rgba(207, 34, 46, 0.1);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #cf222e;
+  --conn-orange: #bc4c00;
+  --conn-purple: #8250df;
+
+  /* Rejilla de resultados */
+  --cell-pk: #9a6700;
+  --cell-number: #116329;
+  --cell-date: #8250df;
+  --cell-bool: #0550ae;
+  --cell-json: #953800;
+  --cell-secret: #1b7c83;
+
+  /* Diagrama ER */
+  --er-parent: #0969da;
+  --er-child: #bc4c00;
+  --er-canvas: #f6f8fa;
+  --er-node-bg: #ffffff;
+  --er-node-header: #f6f8fa;
+  --er-line: #818b98;
+  --er-node-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  /* Bordes más oscuros que el fondo (propio del tema): puntos y scroll con un tono visible */
+  --er-dots: #dde3ea;
+  --scrollbar-thumb: #dde3ea;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #cf222e;
+  --syn-string: #0a3069;
+  --syn-number: #0550ae;
+  --syn-comment: #6e7781;
+  --syn-function: #8250df;
+  --syn-operator: #1f2328;
+}

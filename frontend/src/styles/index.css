@@ -1,0 +1,34 @@
+/*
+ * Punto de entrada de los estilos. Solo importa, en este orden:
+ *   1. themes/*      paleta de cada tema ([data-theme='…']; nodidb-light también es :root)
+ *   2. tokens.css    tokens derivados de la paleta y tokens fijos
+ *   3. tailwind.css  clases de Tailwind (bg-panel, text-muted…) que apuntan a los tokens
+ *   4. base.css      reset, foco, scroll, utilidades y animaciones
+ *   5. vendors.css   sonner, React Flow y Monaco
+ *   6. er-imitations.css  estilos de diagrama SSMS y MySQL (después de los temas, a propósito)
+ * Para añadir un tema: su archivo en themes/, su @import aquí y su ficha en
+ * app/context/theme/themes.registry.ts. El test themes.test.ts comprueba que esté completo.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@import './themes/nodidb-light.css';
+@import './themes/nodidb-dark.css';
+@import './themes/dark-modern.css';
+@import './themes/one-dark.css';
+@import './themes/dracula.css';
+@import './themes/monokai.css';
+@import './themes/nord.css';
+@import './themes/tokyo-night.css';
+@import './themes/catppuccin-mocha.css';
+@import './themes/gruvbox-dark.css';
+@import './themes/solarized-dark.css';
+@import './themes/light-modern.css';
+@import './themes/github-light.css';
+@import './themes/solarized-light.css';
+@import './themes/catppuccin-latte.css';
+@import './tokens.css';
+@import './tailwind.css';
+@import './base.css';
+@import './vendors.css';
+@import './er-imitations.css';

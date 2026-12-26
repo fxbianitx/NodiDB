@@ -1,0 +1,61 @@
+/* Solarized Oscuro: la paleta de baja fatiga de Ethan Schoonover. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='solarized-dark'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #002b36;
+  --bg-sidebar: #00212b;
+  --bg-panel: #00212b;
+  --bg-hover: #073642;
+  --bg-active: #0b4251;
+  --border: #0a3a46;
+
+  /* Texto */
+  --text: #a7b4b4;
+  --text-muted: #9ca9a9;
+  --text-faint: #8b9c9e;
+
+  /* Acento */
+  --accent: #217ab9;
+  --accent-hover: #428ec4;
+  --accent-soft: rgba(33, 122, 185, 0.16);
+  --accent-fg: #ffffff;
+  --accent-text: #3f9fe0;
+
+  /* Estados */
+  --success: #859900;
+  --warning: #b58900;
+  --info: #3f9fe0;
+  --error: #c25250;
+  --error-text: #e7625f;
+  --error-soft: rgba(231, 98, 95, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #e7625f;
+  --conn-orange: #cb4b16;
+  --conn-purple: #6c71c4;
+
+  /* Rejilla de resultados */
+  --cell-pk: #b58900;
+  --cell-number: #e1619f;
+  --cell-date: #8f93d9;
+  --cell-bool: #3f9fe0;
+  --cell-json: #2aa198;
+  --cell-secret: #e16b3e;
+
+  /* Diagrama ER */
+  --er-parent: #3f9fe0;
+  --er-child: #cb4b16;
+  --er-canvas: #002b36;
+  --er-node-bg: #00212b;
+  --er-node-header: #001a22;
+  --er-line: #839496;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #859900;
+  --syn-string: #2aa198;
+  --syn-number: #dd629e;
+  --syn-comment: #657b83;
+  --syn-function: #3794d6;
+  --syn-operator: #93a1a1;
+}

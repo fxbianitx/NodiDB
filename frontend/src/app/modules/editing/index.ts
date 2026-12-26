@@ -1,0 +1,10 @@
+// API pública del módulo editing (permisos de escritura y edición de filas): lo único que otros módulos pueden importar.
+export { default as AccessBadge } from './components/AccessBadge'
+export { default as EditBar } from './components/EditBar'
+export { default as SaveConfirmDialog } from './components/SaveConfirmDialog'
+export { useConnectionAccess } from './hooks/useConnectionAccess'
+export { useTableAccess } from './hooks/useTableAccess'
+export { useRowEditor, type RowEditor } from './hooks/useRowEditor'
+export { mergeRow, editedRowIndex } from './utils/rowEdits'
+export { editsOf, hasUnsaved, pendingRows, useRowEditsStore } from './state/rowEditsStore'
+export type { ConnectionAccess, RowEdit, TableAccess, UpdateRowsResult } from './types/editing.types'

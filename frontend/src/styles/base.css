@@ -1,0 +1,85 @@
+/* Base de la app: tamaños de texto, reset, foco, scroll, utilidades y animaciones. Sin colores propios. */
+:root {
+  --fs-ui: 13px;
+  --fs-ui-sm: 12px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--fs-ui);
+    line-height: 1.4;
+    /* Por debajo, la ventana hace scroll horizontal; las barras están pensadas para caber desde aquí. Se divide por el
+       zoom de la ventana para que el mínimo siga siendo de 900×700 px reales (el tamaño mínimo de la ventana): si no,
+       al 144 % una ventana de 1280 px ya tendría barras de scroll. */
+    min-width: calc(900px / var(--app-zoom, 1));
+    min-height: calc(700px / var(--app-zoom, 1));
+  }
+  * {
+    border-color: var(--border);
+  }
+  /* Foco visible de respaldo (1px de acento) para cualquier elemento interactivo sin estilo propio */
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .monaco-editor :focus-visible {
+    outline: none;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* Etiqueta de sección: Geist 12.5px seminegrita, sin mayúsculas */
+@utility section-label {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Overlay de carga: aparece con un pequeño retraso para no parpadear en cargas rápidas */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.loading-overlay {
+  animation: overlay-in 160ms ease-out 180ms both;
+}
+
+/* Zoom de la ventana en el navegador (desarrollo), que usa `zoom` de CSS: las unidades vh no se reducen con él,
+   así que la altura de pantalla completa se compensa. En escritorio el zoom es el del visor y esto no se aplica. */
+:root[data-zoom] .h-screen {
+  height: calc(100vh / var(--app-zoom));
+}

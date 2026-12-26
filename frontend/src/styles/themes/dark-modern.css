@@ -1,0 +1,61 @@
+/* Dark Modern: el oscuro por defecto de VS Code (azul sobre grises neutros). Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='dark-modern'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #1f1f1f;
+  --bg-sidebar: #181818;
+  --bg-panel: #202020;
+  --bg-hover: #2a2d2e;
+  --bg-active: #37373d;
+  --border: #2b2b2b;
+
+  /* Texto */
+  --text: #cccccc;
+  --text-muted: #a1a1a1;
+  --text-faint: #949494;
+
+  /* Acento */
+  --accent: #0078d4;
+  --accent-hover: #268cda;
+  --accent-soft: rgba(0, 120, 212, 0.16);
+  --accent-fg: #ffffff;
+  --accent-text: #4daafc;
+
+  /* Estados */
+  --success: #73c991;
+  --warning: #cca700;
+  --info: #4daafc;
+  --error: #d0443d;
+  --error-text: #f85149;
+  --error-soft: rgba(248, 81, 73, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #f85149;
+  --conn-orange: #e2925a;
+  --conn-purple: #c586c0;
+
+  /* Rejilla de resultados */
+  --cell-pk: #dcdcaa;
+  --cell-number: #b5cea8;
+  --cell-date: #c586c0;
+  --cell-bool: #569cd6;
+  --cell-json: #ce9178;
+  --cell-secret: #4ec9b0;
+
+  /* Diagrama ER */
+  --er-parent: #4daafc;
+  --er-child: #d7ba7d;
+  --er-canvas: #1f1f1f;
+  --er-node-bg: #252526;
+  --er-node-header: #181818;
+  --er-line: #9d9d9d;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #569cd6;
+  --syn-string: #ce9178;
+  --syn-number: #b5cea8;
+  --syn-comment: #6a9955;
+  --syn-function: #dcdcaa;
+  --syn-operator: #d4d4d4;
+}

@@ -1,0 +1,92 @@
+/*
+ * Estilos de diagrama que imitan otras herramientas (SSMS y MySQL Workbench).
+ * Son fijos a propósito: el lienzo es blanco aunque la app esté en un tema oscuro. Solo el resaltado
+ * de padres e hijas (--er-parent, --er-child) sigue al tema o a los colores personalizados.
+ * Va después de los temas: .er-theme-* debe ganar a [data-theme] en el mismo elemento.
+ */
+:root {
+  /* SQL Server Management Studio */
+  --ssms-canvas: #ffffff;
+  --ssms-line: #404040;
+  --ssms-selected: #0078d7;
+  --ssms-caption-selected: #cce4f7;
+  --ssms-ink: #000000;
+  --ssms-paper: #ffffff;
+  --ssms-window: #f0f0f0;
+  --ssms-window-border: #828790;
+  --ssms-grid-border: #a0a0a0;
+  --ssms-grid-line: #e3e3e3;
+  --ssms-pk-cell: #e8e8e8;
+  --ssms-link: #0066cc;
+  --ssms-key: #ffe600;
+  --ssms-pipe: #6d6d6d;
+  --ssms-pipe-core: #f2f2f2;
+  --ssms-thumb-text: #333333;
+
+  /* MySQL Workbench */
+  --wb-canvas: #ffffff;
+  --wb-dots: #ececec;
+  --wb-line: #555555;
+  --wb-selected: #2f6fd0;
+  --wb-ink: #000000;
+  --wb-paper: #ffffff;
+  --wb-table-bg: #fafafa;
+  --wb-border: #8ea8c3;
+  --wb-shadow: 1px 2px 3px rgba(0, 0, 0, 0.18);
+  --wb-header: linear-gradient(to bottom, #d3e3f2 0%, #b4cfe8 55%, #9ebfdf 100%);
+  --wb-type: #1d1d1d;
+  --wb-link: #2f5f96;
+  --wb-indexes-bg: linear-gradient(to bottom, #d4d4d4, #b9b9b9);
+  --wb-indexes-border: #b5b5b5;
+  --wb-indexes-fg: #ffffff;
+  --wb-indexes-text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  --wb-icon-header: #4d8ad0;
+  --wb-icon-grid: #9db8d6;
+  --wb-key: #f6cb2a;
+  --wb-key-stroke: #8a6d00;
+  --wb-fk: #d9766f;
+  --wb-fk-stroke: #9c3f3a;
+  --wb-null-stroke: #8c8c8c;
+  --wb-notnull: #45b9b1;
+  --wb-notnull-stroke: #2a827c;
+  --wb-arrow-open: #4a5a6a;
+  --wb-arrow: #5f5f5f;
+  /* Miniatura de los Ajustes (más simplificada) */
+  --wb-thumb-grid: #e6e6e6;
+  --wb-thumb-head-top: #c9dcee;
+  --wb-thumb-head-bottom: #9dbedc;
+  --wb-thumb-icon: #3b78c2;
+  --wb-thumb-key: #f2c200;
+  --wb-thumb-fk: #d4766f;
+  --wb-thumb-indexes: #c4c4c4;
+  --wb-thumb-text: #333333;
+}
+
+.er-theme-ssms {
+  --er-canvas: var(--ssms-canvas);
+  --er-line: var(--ssms-line);
+  --accent: var(--ssms-selected);
+  --er-focus: var(--ssms-selected);
+  --er-lite-bg: var(--ssms-paper);
+  --er-lite-border: var(--ssms-window-border);
+  --er-lite-header: var(--ssms-window);
+  --er-lite-ink: var(--ssms-ink);
+}
+.er-theme-ssms .ssms-table {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.er-theme-mysql {
+  --er-canvas: var(--wb-canvas);
+  --er-dots: var(--wb-dots);
+  --er-line: var(--wb-line);
+  --accent: var(--wb-selected);
+  --er-focus: var(--wb-selected);
+  --er-lite-bg: var(--wb-table-bg);
+  --er-lite-border: var(--wb-border);
+  --er-lite-header: var(--wb-header);
+  --er-lite-ink: var(--wb-ink);
+}
+.er-theme-mysql .wb-table {
+  font-family: Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif;
+}

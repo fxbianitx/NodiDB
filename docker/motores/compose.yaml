@@ -1,0 +1,91 @@
+# Motores nuevos para probar NodiDB en Windows (Docker Desktop).
+# Mismo estilo que `postgres-global`: nombre fijo, volumen con nombre y sin reinicio automático.
+# Todos aparecen en Docker Desktop dentro del grupo «nodidb-motores».
+# Solo para uso local: las contraseñas no son secretas.
+# Uso: docker compose -f docker/motores/compose.yaml up -d [servicio]
+# DuckDB no necesita contenedor: es un archivo local.
+
+name: nodidb-motores
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    container_name: clickhouse-global
+    environment:
+      CLICKHOUSE_USER: dev
+      CLICKHOUSE_PASSWORD: dev123
+      CLICKHOUSE_DB: tienda
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "8123:8123" # HTTP (el que usa NodiDB)
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    volumes:
+      - clickhouse_global_data:/var/lib/clickhouse
+
+  cockroachdb:
+    image: cockroachdb/cockroach:latest-v25.2
+    container_name: cockroachdb-global
+    command: start-single-node --insecure
+    ports:
+      - "26257:26257"
+      - "8086:8080" # consola web (8080 ya lo usa otro contenedor)
+    volumes:
+      - cockroachdb_global_data:/cockroach/cockroach-data
+
+  tidb:
+    image: pingcap/tidb:v8.5.1
+    container_name: tidb-global
+    command: --store=unistore --path=/data
+    ports:
+      - "4000:4000"
+    volumes:
+      - tidb_global_data:/data
+
+  libsql:
+    image: ghcr.io/tursodatabase/libsql-server:latest
+    container_name: libsql-global
+    ports:
+      - "8087:8080" # HTTP (Hrana)
+    volumes:
+      - libsql_global_data:/var/lib/sqld
+
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: oracle-global
+    environment:
+      ORACLE_PASSWORD: dev123
+      APP_USER: dev
+      APP_USER_PASSWORD: dev123
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle_global_data:/opt/oracle/oradata
+
+  firebird:
+    image: firebirdsql/firebird:5
+    container_name: firebird-global
+    environment:
+      FIREBIRD_ROOT_PASSWORD: dev123
+      FIREBIRD_USER: dev
+      FIREBIRD_PASSWORD: dev123
+      FIREBIRD_DATABASE: tienda.fdb
+      FIREBIRD_DATABASE_DEFAULT_CHARSET: UTF8
+    ports:
+      - "3050:3050"
+    volumes:
+      - firebird_global_data:/var/lib/firebird/data
+
+volumes:
+  firebird_global_data:
+    name: firebird_global_data
+  clickhouse_global_data:
+    name: clickhouse_global_data
+  cockroachdb_global_data:
+    name: cockroachdb_global_data
+  tidb_global_data:
+    name: tidb_global_data
+  libsql_global_data:
+    name: libsql_global_data
+  oracle_global_data:
+    name: oracle_global_data

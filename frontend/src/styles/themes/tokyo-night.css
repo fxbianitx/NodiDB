@@ -1,0 +1,61 @@
+/* Tokyo Night: azul noche con acentos neón. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='tokyo-night'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #1a1b26;
+  --bg-sidebar: #16161e;
+  --bg-panel: #16161e;
+  --bg-hover: #1f2335;
+  --bg-active: #292e42;
+  --border: #232433;
+
+  /* Texto */
+  --text: #c0caf5;
+  --text-muted: #a9b1d6;
+  --text-faint: #8189b3;
+
+  /* Acento */
+  --accent: #7aa2f7;
+  --accent-hover: #8eb0f8;
+  --accent-soft: rgba(122, 162, 247, 0.16);
+  --accent-fg: #16161e;
+  --accent-text: #7aa2f7;
+
+  /* Estados */
+  --success: #9ece6a;
+  --warning: #e0af68;
+  --info: #7dcfff;
+  --error: #b75769;
+  --error-text: #f7768e;
+  --error-soft: rgba(247, 118, 142, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #f7768e;
+  --conn-orange: #ff9e64;
+  --conn-purple: #bb9af7;
+
+  /* Rejilla de resultados */
+  --cell-pk: #e0af68;
+  --cell-number: #ff9e64;
+  --cell-date: #bb9af7;
+  --cell-bool: #7aa2f7;
+  --cell-json: #73daca;
+  --cell-secret: #2ac3de;
+
+  /* Diagrama ER */
+  --er-parent: #7dcfff;
+  --er-child: #ff9e64;
+  --er-canvas: #1a1b26;
+  --er-node-bg: #16161e;
+  --er-node-header: #13131a;
+  --er-line: #9aa5ce;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #bb9af7;
+  --syn-string: #9ece6a;
+  --syn-number: #ff9e64;
+  --syn-comment: #5f6996;
+  --syn-function: #7aa2f7;
+  --syn-operator: #89ddff;
+}

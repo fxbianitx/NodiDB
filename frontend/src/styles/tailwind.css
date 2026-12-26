@@ -1,0 +1,65 @@
+/*
+ * Puente entre los tokens del tema y las clases de Tailwind (bg-panel, text-muted, border-border…).
+ * Aquí no hay colores: solo referencias a variables. "inline" hace que cada clase use la variable
+ * directamente, así que cambia en cuanto cambia el tema.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Superficies */
+  --color-bg: var(--bg);
+  --color-sidebar: var(--bg-sidebar);
+  --color-panel: var(--bg-panel);
+  --color-hover: var(--bg-hover);
+  --color-active: var(--bg-active);
+  --color-border: var(--border);
+  --color-row-line: var(--row-line);
+  --color-row-alt: var(--row-alt);
+  --color-overlay: var(--overlay);
+
+  /* Texto */
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-on-solid: var(--on-solid);
+
+  /* Acento */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+
+  /* Estados. text-error / border-error usan la variante AA; bg-error-solid, el rojo sólido. */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-error: var(--error-text);
+  --color-error-solid: var(--error);
+  --color-error-soft: var(--error-soft);
+
+  /* Rejilla */
+  --color-cell-text: var(--cell-text);
+  --color-cell-pk: var(--cell-pk);
+  --color-cell-number: var(--cell-number);
+  --color-cell-date: var(--cell-date);
+  --color-cell-bool: var(--cell-bool);
+  --color-cell-json: var(--cell-json);
+  --color-cell-secret: var(--cell-secret);
+
+  /* Diagrama ER */
+  --color-er-parent: var(--er-parent);
+  --color-er-child: var(--er-child);
+
+  /* Fijos */
+  --color-window-close: var(--window-close);
+
+  /* Tipografía */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  /* Títulos de sección: Geist, más compacta y con más carácter que Inter. */
+  --font-display: 'Geist', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Transiciones sutiles: nunca más de 150 ms */
+  --default-transition-duration: 120ms;
+}

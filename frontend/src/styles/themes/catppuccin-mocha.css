@@ -1,0 +1,61 @@
+/* Catppuccin Mocha: pastel sobre fondo oscuro. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='catppuccin-mocha'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #1e1e2e;
+  --bg-sidebar: #181825;
+  --bg-panel: #181825;
+  --bg-hover: #313244;
+  --bg-active: #45475a;
+  --border: #2a2b3c;
+
+  /* Texto */
+  --text: #cdd6f4;
+  --text-muted: #bac2de;
+  --text-faint: #959bb4;
+
+  /* Acento */
+  --accent: #cba6f7;
+  --accent-hover: #d3b3f8;
+  --accent-soft: rgba(203, 166, 247, 0.16);
+  --accent-fg: #1e1e2e;
+  --accent-text: #cba6f7;
+
+  /* Estados */
+  --success: #a6e3a1;
+  --warning: #f9e2af;
+  --info: #89b4fa;
+  --error: #a55f72;
+  --error-text: #f38ba8;
+  --error-soft: rgba(243, 139, 168, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #f38ba8;
+  --conn-orange: #fab387;
+  --conn-purple: #cba6f7;
+
+  /* Rejilla de resultados */
+  --cell-pk: #f9e2af;
+  --cell-number: #fab387;
+  --cell-date: #f5c2e7;
+  --cell-bool: #89b4fa;
+  --cell-json: #94e2d5;
+  --cell-secret: #74c7ec;
+
+  /* Diagrama ER */
+  --er-parent: #89b4fa;
+  --er-child: #fab387;
+  --er-canvas: #1e1e2e;
+  --er-node-bg: #181825;
+  --er-node-header: #11111b;
+  --er-line: #a6adc8;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #cba6f7;
+  --syn-string: #a6e3a1;
+  --syn-number: #fab387;
+  --syn-comment: #7f849c;
+  --syn-function: #89b4fa;
+  --syn-operator: #89dceb;
+}

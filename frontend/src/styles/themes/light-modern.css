@@ -1,0 +1,65 @@
+/* Light Modern: el claro por defecto de VS Code. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='light-modern'] {
+  color-scheme: light;
+
+  /* Superficies */
+  --bg: #ffffff;
+  --bg-sidebar: #f8f8f8;
+  --bg-panel: #f8f8f8;
+  --bg-hover: #f0f0f0;
+  --bg-active: #e4e6f1;
+  --border: #e5e5e5;
+
+  /* Texto */
+  --text: #3b3b3b;
+  --text-muted: #5f5f5f;
+  --text-faint: #6a6a6a;
+
+  /* Acento */
+  --accent: #005fb8;
+  --accent-hover: #0054a2;
+  --accent-soft: rgba(0, 95, 184, 0.12);
+  --accent-fg: #ffffff;
+  --accent-text: #005fb8;
+
+  /* Estados */
+  --success: #2a7a34;
+  --warning: #895503;
+  --info: #005fb8;
+  --error: #c4314b;
+  --error-text: #c4314b;
+  --error-soft: rgba(196, 49, 75, 0.1);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #c4314b;
+  --conn-orange: #c25a00;
+  --conn-purple: #8a3fc7;
+
+  /* Rejilla de resultados */
+  --cell-pk: #795e26;
+  --cell-number: #098356;
+  --cell-date: #af00db;
+  --cell-bool: #0000ff;
+  --cell-json: #a31515;
+  --cell-secret: #247a93;
+
+  /* Diagrama ER */
+  --er-parent: #005fb8;
+  --er-child: #b35900;
+  --er-canvas: #f8f8f8;
+  --er-node-bg: #ffffff;
+  --er-node-header: #f3f3f3;
+  --er-line: #8a8a8a;
+  --er-node-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  /* Bordes más oscuros que el fondo (propio del tema): puntos y scroll con un tono visible */
+  --er-dots: #e4e6f1;
+  --scrollbar-thumb: #e4e6f1;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #0000ff;
+  --syn-string: #a31515;
+  --syn-number: #098658;
+  --syn-comment: #008000;
+  --syn-function: #795e26;
+  --syn-operator: #000000;
+}

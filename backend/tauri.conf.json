@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NodiDB",
+  "version": "0.2.0",
+  "identifier": "dev.nodidb.app",
+  "build": {
+    "devUrl": "http://localhost:8443",
+    "frontendDist": "../frontend/dist",
+    "beforeDevCommand": {
+      "script": "pnpm dev",
+      "cwd": "../frontend",
+      "wait": false
+    },
+    "beforeBuildCommand": {
+      "script": "pnpm build",
+      "cwd": "../frontend"
+    }
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "NodiDB",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 560,
+        "center": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "browserAcceleratorKeys": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "category": "DeveloperTool",
+    "license": "GPL-3.0-or-later",
+    "shortDescription": "Cliente de bases de datos",
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ5RENCRTI4QUI3MTI4MjkKUldRcEtIR3JLTDdjU1U4UmVRdGpqRFlOMkY2aDFic0pMOGlZNjJuN0o0a2poRDgrV0ZLTzRBdlgK",
+      "endpoints": [
+        "https://github.com/fxbianitx/nodidb-releases/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    },
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "nodidb"
+        ]
+      }
+    }
+  }
+}

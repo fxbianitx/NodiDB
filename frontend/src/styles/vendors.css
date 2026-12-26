@@ -1,0 +1,54 @@
+/* Ajustes a librerías de terceros para que usen los colores del tema. */
+
+/* Notificaciones (sonner): compactas y con los colores del tema */
+[data-sonner-toaster] [data-sonner-toast] {
+  padding: 8px 12px;
+  gap: 8px;
+}
+[data-sonner-toast][data-type='success'] [data-icon] { color: var(--success); }
+[data-sonner-toast][data-type='error'] [data-icon] { color: var(--error-text); }
+[data-sonner-toast][data-type='warning'] [data-icon] { color: var(--warning); }
+[data-sonner-toast][data-type='info'] [data-icon] { color: var(--info); }
+[data-sonner-toast] [data-close-button] {
+  background: var(--bg-panel);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Diagrama ER (React Flow): desactiva el ratón en las líneas no seleccionables ("inactive");
+   las necesitamos activas para mostrar la información de la relación al pasar el ratón. */
+.er-canvas .react-flow__edge.inactive {
+  pointer-events: visibleStroke;
+}
+
+/* Diagrama ER en macOS: sin una capa propia para todo el lienzo, WebKit da una a cada línea de relación (son enormes)
+   y con unas 400 tablas el proceso de la ventana se caía. Solo en WebKit de Apple (el único que conoce esa fuente): en
+   Chromium, `will-change` puede dejar el texto borroso al acercar. */
+@supports (font: -apple-system-body) {
+  .er-canvas .react-flow__viewport {
+    will-change: transform;
+  }
+}
+
+/* Diagrama ER: al resaltar una tabla o una relación se atenúa todo lo demás desde aquí (atributo en el lienzo),
+   así React solo vuelve a pintar lo resaltado y no cada tabla y línea del lienzo. */
+.er-canvas .er-node,
+.er-canvas .er-edge {
+  transition: opacity 120ms;
+}
+/* Con cientos de tablas, animar la opacidad de todas a la vez daba tirones: cambia de golpe. */
+.er-canvas[data-er-large] .er-node,
+.er-canvas[data-er-large] .er-edge {
+  transition: none;
+}
+.er-canvas[data-er-active='table'] .er-node:not([data-lit]) {
+  opacity: 0.3;
+}
+.er-canvas[data-er-active] .er-edge:not([data-lit]) {
+  opacity: 0.2;
+}
+
+/* Sentencia bajo el cursor en el editor SQL (Monaco) */
+.current-statement {
+  background: var(--editor-current-statement);
+}

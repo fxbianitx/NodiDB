@@ -1,0 +1,69 @@
+/*
+ * NodiDB Claro: los colores originales del tema claro.
+ * También es el tema base mientras no haya data-theme en <html>. Va con :where(:root) (especificidad 0)
+ * para que, con otro tema activo, sus valores nunca se cuelen en los tokens que ese tema no define.
+ * Los tokens que no aparecen aquí salen de tokens.css (derivados).
+ */
+:where(:root),
+[data-theme='nodidb-light'] {
+  color-scheme: light;
+
+  /* Superficies */
+  --bg: #ffffff;
+  --bg-sidebar: #f7f7f7;
+  --bg-panel: #fafafa;
+  --bg-hover: #efefef;
+  --bg-active: #e8e8e8;
+  --border: #e5e5e5;
+
+  /* Texto: contraste AA (4.5:1) sobre los fondos */
+  --text: #1a1a1a;
+  --text-muted: #616161;
+  --text-faint: #707070;
+
+  /* Acento: botón principal, foco, selección. --accent-text es el acento usado como texto (AA). */
+  --accent: #d62828;
+  --accent-hover: #b91c1c;
+  --accent-soft: rgba(214, 40, 40, 0.1);
+  --accent-fg: #ffffff;
+  --accent-text: #d62828;
+
+  /* Estados: en claro se oscurecen para cumplir AA como texto */
+  --success: #1a7f37;
+  --warning: #9a6700;
+  --info: #0969da;
+  /* Error: --error es el rojo sólido (producción, fondos); --error-text, el de texto (AA). */
+  --error: #d62828;
+  --error-text: #d62828;
+  --error-soft: rgba(214, 40, 40, 0.1);
+
+  /* Colores de conexión propios (rojo, amarillo, verde, azul y gris salen de los estados) */
+  --conn-orange: #e0873c;
+  --conn-purple: #a371f7;
+
+  /* Rejilla de resultados: color por tipo de dato (oscurecidos para AA sobre blanco) */
+  --cell-number: #0b7a55;
+  --cell-date: #7c4dcc;
+  --cell-bool: #0a58c2;
+  --cell-json: #8a6100;
+  --cell-secret: #0e7490;
+
+  /* Diagrama ER: resaltado de padres e hijas de la tabla enfocada */
+  --er-parent: #0969da;
+  --er-child: #a35a00;
+  /* Lienzo gris muy claro para que las tablas blancas destaquen sin forzar la vista */
+  --er-canvas: #f4f5f7;
+  --er-dots: #dcdfe4;
+  --er-node-bg: #ffffff;
+  --er-node-header: #f8f9fa;
+  --er-node-border: #dde0e5;
+  --er-node-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --er-line: #8b9099;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #c62828;
+  --syn-string: #2e7d32;
+  --syn-number: #b26a00;
+  --syn-comment: #8a8a8a;
+  --syn-function: #1565c0;
+}

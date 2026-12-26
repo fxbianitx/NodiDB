@@ -1,0 +1,64 @@
+/* Dracula: morado y colores neón suaves. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='dracula'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #282a36;
+  --bg-sidebar: #21222c;
+  --bg-panel: #21222c;
+  --bg-hover: #343746;
+  --bg-active: #44475a;
+  --border: #191a21;
+
+  /* Texto */
+  --text: #f8f8f2;
+  --text-muted: #c3c6d6;
+  --text-faint: #9aa0c0;
+
+  /* Acento */
+  --accent: #bd93f9;
+  --accent-hover: #c7a3fa;
+  --accent-soft: rgba(189, 147, 249, 0.16);
+  --accent-fg: #21222c;
+  --accent-text: #bd93f9;
+
+  /* Estados */
+  --success: #50fa7b;
+  --warning: #ffb86c;
+  --info: #8be9fd;
+  --error: #cc4444;
+  --error-text: #ff5555;
+  --error-soft: rgba(255, 85, 85, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #ff5555;
+  --conn-orange: #ffb86c;
+  --conn-purple: #bd93f9;
+
+  /* Rejilla de resultados */
+  --cell-pk: #ffb86c;
+  --cell-number: #bd93f9;
+  --cell-date: #ff79c6;
+  --cell-bool: #8be9fd;
+  --cell-json: #f1fa8c;
+  --cell-secret: #50fa7b;
+
+  /* Diagrama ER */
+  --er-parent: #8be9fd;
+  --er-child: #ffb86c;
+  --er-canvas: #282a36;
+  --er-node-bg: #21222c;
+  --er-node-header: #191a21;
+  --er-line: #a4a9c8;
+  /* Bordes más oscuros que el fondo (propio del tema): puntos y scroll con un tono visible */
+  --er-dots: #44475a;
+  --scrollbar-thumb: #44475a;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #ff79c6;
+  --syn-string: #f1fa8c;
+  --syn-number: #bd93f9;
+  --syn-comment: #7282b6;
+  --syn-function: #50fa7b;
+  --syn-operator: #ff79c6;
+}

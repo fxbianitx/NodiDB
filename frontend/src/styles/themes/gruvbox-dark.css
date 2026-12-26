@@ -1,0 +1,61 @@
+/* Gruvbox Oscuro: retro y cálido, con naranja como acento. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='gruvbox-dark'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #282828;
+  --bg-sidebar: #1d2021;
+  --bg-panel: #1d2021;
+  --bg-hover: #32302f;
+  --bg-active: #3c3836;
+  --border: #3c3836;
+
+  /* Texto */
+  --text: #ebdbb2;
+  --text-muted: #bdae93;
+  --text-faint: #a89984;
+
+  /* Acento */
+  --accent: #fe8019;
+  --accent-hover: #fe933c;
+  --accent-soft: rgba(254, 128, 25, 0.16);
+  --accent-fg: #1d2021;
+  --accent-text: #fe8019;
+
+  /* Estados */
+  --success: #b8bb26;
+  --warning: #fabd2f;
+  --info: #83a598;
+  --error: #ce4534;
+  --error-text: #fb5440;
+  --error-soft: rgba(251, 84, 64, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #fb5440;
+  --conn-orange: #fe8019;
+  --conn-purple: #d3869b;
+
+  /* Rejilla de resultados */
+  --cell-pk: #fabd2f;
+  --cell-number: #d3869b;
+  --cell-date: #fe8019;
+  --cell-bool: #83a598;
+  --cell-json: #b8bb26;
+  --cell-secret: #8ec07c;
+
+  /* Diagrama ER */
+  --er-parent: #83a598;
+  --er-child: #fe8019;
+  --er-canvas: #282828;
+  --er-node-bg: #1d2021;
+  --er-node-header: #161819;
+  --er-line: #a89984;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #fb5440;
+  --syn-string: #b8bb26;
+  --syn-number: #d3869b;
+  --syn-comment: #928374;
+  --syn-function: #8ec07c;
+  --syn-operator: #fe8019;
+}

@@ -1,0 +1,5 @@
+export const DEFAULT_ROW_LIMIT = 1000
+export const SIMULATED_SLOW_MS = 5000
+
+export const BLOCKED_KEYWORDS = ['INSERT', 'UPDATE', 'DELETE', 'DROP', 'ALTER', 'TRUNCATE', 'CREATE', 'GRANT', 'REVOKE']
+

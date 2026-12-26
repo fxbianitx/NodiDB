@@ -1,0 +1,61 @@
+/* Nord: paleta ártica, fría y calmada. Paleta verificada con contraste AA (ver themes.test.ts). */
+[data-theme='nord'] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #2e3440;
+  --bg-sidebar: #292e39;
+  --bg-panel: #292e39;
+  --bg-hover: #3b4252;
+  --bg-active: #434c5e;
+  --border: #3b4252;
+
+  /* Texto */
+  --text: #d8dee9;
+  --text-muted: #b4bccb;
+  --text-faint: #a6afbf;
+
+  /* Acento */
+  --accent: #88c0d0;
+  --accent-hover: #9ac9d7;
+  --accent-soft: rgba(136, 192, 208, 0.16);
+  --accent-fg: #2e3440;
+  --accent-text: #88c0d0;
+
+  /* Estados */
+  --success: #a3be8c;
+  --warning: #ebcb8b;
+  --info: #81a1c1;
+  --error: #ab6167;
+  --error-text: #e17f88;
+  --error-soft: rgba(225, 127, 136, 0.14);
+
+  /* Colores de conexión propios (el rojo de producción, vivo; --error es su versión sólida para fondos) */
+  --conn-red: #e17f88;
+  --conn-orange: #d08770;
+  --conn-purple: #b48ead;
+
+  /* Rejilla de resultados */
+  --cell-pk: #ebcb8b;
+  --cell-number: #b690af;
+  --cell-date: #8fbcbb;
+  --cell-bool: #81a1c1;
+  --cell-json: #a3be8c;
+  --cell-secret: #d28c76;
+
+  /* Diagrama ER */
+  --er-parent: #88c0d0;
+  --er-child: #d08770;
+  --er-canvas: #2e3440;
+  --er-node-bg: #292e39;
+  --er-node-header: #242933;
+  --er-line: #a3adc0;
+
+  /* Sintaxis SQL (editor Monaco) */
+  --syn-keyword: #81a1c1;
+  --syn-string: #a3be8c;
+  --syn-number: #b690af;
+  --syn-comment: #7b88a1;
+  --syn-function: #88c0d0;
+  --syn-operator: #81a1c1;
+}

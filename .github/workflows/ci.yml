@@ -1,0 +1,77 @@
+# Comprobaciones en cada push y pull request: el frontend (tipos, lint, tests, build) y el backend
+# (tests de Rust, incluidos los de PostgreSQL y MySQL contra las bases de docker/compose.yaml).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      # Con datos de depuración, DuckDB ocupa más de 20 GB y llena el disco.
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias de Tauri y del llavero (Linux)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev libdbus-1-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
+      # Tauri comprueba que exista la carpeta del frontend al compilar; para los tests basta una vacía.
+      - run: mkdir -p ../frontend/dist && echo '<!doctype html>' > ../frontend/dist/index.html
+      - name: Bases de pruebas (PostgreSQL, MySQL y MariaDB) y bastión SSH
+        working-directory: .
+        run: |
+          docker compose -f docker/compose.yaml up -d --build postgres mysql mariadb ssh
+          # Por TCP solo responden cuando ya terminaron de cargar los datos de ejemplo.
+          ready() {
+            docker compose -f docker/compose.yaml exec -T -e PGPASSWORD=dev123 postgres psql -h 127.0.0.1 -U dev -d tienda -c 'select 1' >/dev/null 2>&1 &&
+            docker compose -f docker/compose.yaml exec -T mysql mysql -h 127.0.0.1 -udev -pdev123 tienda -e 'select count(*) from order_items' >/dev/null 2>&1 &&
+            docker compose -f docker/compose.yaml exec -T mariadb mariadb -h 127.0.0.1 -udev -pdev123 tienda -e 'select 1' >/dev/null 2>&1
+          }
+          for i in $(seq 1 90); do
+            ready && exit 0
+            sleep 2
+          done
+          docker compose -f docker/compose.yaml logs postgres mysql mariadb
+          exit 1
+      - run: cargo test --locked
+      # Los de PostgreSQL, MySQL, MariaDB y el túnel SSH están marcados #[ignore] porque necesitan Docker; aquí sí lo hay.
+      # De uno en uno: varios rehacen las mismas tablas.
+      # El del llavero del sistema se queda fuera: en CI no hay llavero.
+      - run: 'cargo test --locked -- --ignored drivers::postgres drivers::mysql ssh:: --test-threads=1'

@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+dist/
+# Rust / Tauri
+backend/target/
+backend/gen/
+# Entornos y secretos
+.env*
+!.env.example
+*.key
+# Configuración local de Claude Code (skills, ajustes): no forma parte del proyecto
+.claude/
+# Copia comprimida de los logos (los originales están en docs/marca/logo/)
+docs/marca/*.zip
